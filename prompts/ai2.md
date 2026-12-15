@@ -1,6 +1,6 @@
 # AI 2 Prompt, Metadata & Summary
 
-- **AI / Model:** Gemini (AI 2)
+- **AI / Model:** Gemini 2.5 Pro (AI 2)
 - **Date:** 2026-12-15
 - **Prompt:**
   Энэ Python модульд орчин үеийн pytest тестүүд бич: зааг утгууд, алдааны замууд,
