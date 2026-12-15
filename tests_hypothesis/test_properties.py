@@ -9,7 +9,7 @@
   5. Метаморф              — gpa нь жагсаалтын дарааллаас хамаарахгүй, давхарлахад өөрчлөгдөхгүй
 """
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -86,8 +86,15 @@ def test_total_score_field_below_range_raises(field, f, below):
         calc.total_score(**f)
 
 
+# B2: Hypothesis-ийн олсон хамгийн жижиг сөрөг жишээг @example-ээр ТОГТООВ.
+# lab=41 (40+1) үед спецификаци ValueError шаарддаг ч код "lab > 50" гэж шалгаж
+# 41 оноо хүлээн авдаг — нуугдсан алдаа. calc.py-г засахгүй тул xfail(strict=True).
+LAB_BUG = pytest.mark.xfail(strict=True, reason="calc.py: lab-ийн дээд зааг 50 (спец: 40) — 41..50 ValueError өгөхгүй")
+
+
 @given(f=valid_fields(), above=st.integers(min_value=1, max_value=1000))
-@pytest.mark.parametrize("field", list(FIELDS))
+@example(f={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0}, above=1)
+@pytest.mark.parametrize("field", [pytest.param(k, marks=LAB_BUG) if k == "lab" else k for k in FIELDS])
 def test_total_score_field_above_range_raises(field, f, above):
     f[field] = FIELDS[field][1] + above
     with pytest.raises(ValueError):
