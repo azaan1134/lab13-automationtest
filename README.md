@@ -69,3 +69,20 @@ xfailed гарна; алдаа засагдвал XPASS болж strict тул �
 
 `results/pytest-hypothesis.txt` → **22 passed, 1 xfailed**;
 `covpct.py results/cov-hypothesis.json` → **Line 39/39 = 100.0%, Branch 30/30 = 100.0%**.
+
+## Хэсэг C: LLM — хоёр AI-гийн уралдаан
+
+### AI 1 — Claude Opus 5.5 (`tests_ai1/`, `prompts/ai1.md`)
+
+| Ажиллуулалт | Үр дүн | Хамралт (covpct.py) |
+|---|---|---|
+| Давталтаас өмнө (`results/pytest-ai1-before.txt`, `cov-ai1-before.json`) | 1 failed, 40 passed | Line 38/39 = 97.4%, Branch 29/30 = 96.7% (Missing: 41) |
+| Давталтын дараа (`results/pytest-ai1-after.txt`, `cov-ai1-after.json`) | 46 passed, 1 xfailed | Line 39/39 = 100.0%, Branch 30/30 = 100.0% |
+
+| Тест | Алдааны мөр | Аль нь буруу | Юу хийсэн |
+|---|---|---|---|
+| `test_total_score_out_of_range_raises[args3]` — `total_score(0, 41, 0, 0, 0)` | `Failed: DID NOT RAISE <class 'ValueError'>` | **Код** (calc.py: `lab > 50`, спец 0-40) | Устгаагүй — `pytest.param(..., marks=xfail(strict=True))` |
+
+AI 1-ийн hallucination (спекийг зөрчсөн хүлээлт) илрээгүй.
+**Давталт:** term-missing-ийн `Missing: 41` (`gpa([])`)-ийг AI-д хэлж нэмэлт тест бичүүлэхэд
+4 тест нэмэгдэж хамралт 100% / 100% болсон.
