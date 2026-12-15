@@ -1,0 +1,300 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\azjar\Automation\lab13-automationtest
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 44 items
+
+tests_ai2\test_calc.py ...............FFFFFFF...............F......      [100%]
+
+================================== FAILURES ===================================
+_________________________ test_gpa_valid[scores0-4.0] _________________________
+
+scores = ['A'], expected = 4.0
+
+    @pytest.mark.parametrize(
+        "scores,expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^
+
+tests_ai2\test_calc.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_________________________ test_gpa_valid[scores1-3.0] _________________________
+
+scores = ['B'], expected = 3.0
+
+    @pytest.mark.parametrize(
+        "scores,expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^
+
+tests_ai2\test_calc.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = 'B'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_________________________ test_gpa_valid[scores2-2.0] _________________________
+
+scores = ['C'], expected = 2.0
+
+    @pytest.mark.parametrize(
+        "scores,expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^
+
+tests_ai2\test_calc.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = 'C'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_________________________ test_gpa_valid[scores3-1.0] _________________________
+
+scores = ['D'], expected = 1.0
+
+    @pytest.mark.parametrize(
+        "scores,expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^
+
+tests_ai2\test_calc.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = 'D'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_________________________ test_gpa_valid[scores4-0.0] _________________________
+
+scores = ['F'], expected = 0.0
+
+    @pytest.mark.parametrize(
+        "scores,expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^
+
+tests_ai2\test_calc.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = 'F'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_________________________ test_gpa_valid[scores5-2.0] _________________________
+
+scores = ['A', 'B', 'C', 'D', 'F'], expected = 2.0
+
+    @pytest.mark.parametrize(
+        "scores,expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^
+
+tests_ai2\test_calc.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+________________________ test_gpa_invalid_score_raises ________________________
+
+    def test_gpa_invalid_score_raises():
+        with pytest.raises((ValueError, KeyError)):
+>           calc.gpa(["X"])
+
+tests_ai2\test_calc.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = 'X'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+______________ test_total_score_out_of_range_raises[5-41-5-5-15] ______________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att,lab,quiz1,quiz2,exam",
+        [
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc.py:107: Failed
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-before.json
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores0-4.0] - TypeError: '<' n...
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores1-3.0] - TypeError: '<' n...
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores2-2.0] - TypeError: '<' n...
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores3-1.0] - TypeError: '<' n...
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores4-0.0] - TypeError: '<' n...
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores5-2.0] - TypeError: '<' n...
+FAILED tests_ai2/test_calc.py::test_gpa_invalid_score_raises - TypeError: '<'...
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[5-41-5-5-15]
+======================== 8 failed, 36 passed in 1.40s =========================
