@@ -1,0 +1,49 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\azjar\Automation\lab13-automationtest
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 23 items
+
+tests_hypothesis\test_properties.py ...............F.......              [100%]
+
+================================== FAILURES ===================================
+_______________ test_total_score_field_above_range_raises[lab] ________________
+
+field = 'lab'
+
+    @given(f=valid_fields(), above=st.integers(min_value=1, max_value=1000))
+>   @pytest.mark.parametrize("field", list(FIELDS))
+                   ^^^^^^^^
+
+tests_hypothesis\test_properties.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+field = 'lab', f = {'att': 0, 'exam': 0, 'lab': 41, 'quiz1': 0, ...}, above = 1
+
+    @given(f=valid_fields(), above=st.integers(min_value=1, max_value=1000))
+    @pytest.mark.parametrize("field", list(FIELDS))
+    def test_total_score_field_above_range_raises(field, f, above):
+        f[field] = FIELDS[field][1] + above
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_field_above_range_raises(
+E           field='lab',
+E           f={'att': 0,
+E               'lab': 0,
+E               'quiz1': 0,
+E               'quiz2': 0,
+E               'exam': 0},  # or any other generated value
+E           above=1,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               C:\Users\azjar\Automation\lab13-automationtest\calc.py:64
+
+tests_hypothesis\test_properties.py:93: Failed
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-15--8e446a37.patch` to add failing test cases to your code.
+=========================== short test summary info ===========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_field_above_range_raises[lab]
+======================== 1 failed, 22 passed in 7.40s =========================
